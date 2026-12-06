@@ -7,8 +7,8 @@ data class LiveSettings(
     val apiKey: String = "",
     val model: String = DEFAULT_MODEL,
     val voice: String = DEFAULT_VOICE,
-    /** A thinkingLevel value such as "LOW"; blank sends one only to models that require it. */
-    val thinkingLevel: String = "",
+    /** A thinkingLevel value from [THINKING_LEVELS], such as "LOW". */
+    val thinkingLevel: String = DEFAULT_THINKING_LEVEL,
     /** BCP-47 codes hinting the caption language; empty means automatic detection. */
     val transcriptionLanguages: List<String> = DEFAULT_TRANSCRIPTION_LANGUAGES,
     /** The saved system instructions, in the order they were added. */
@@ -22,6 +22,7 @@ data class LiveSettings(
 
     companion object {
         const val DEFAULT_MODEL = "gemini-4-live"
+        const val DEFAULT_THINKING_LEVEL = "MINIMAL"
         const val DEFAULT_VOICE = "Zephyr"
         val DEFAULT_TRANSCRIPTION_LANGUAGES = listOf("zh-Hant", "en")
     }
@@ -35,9 +36,8 @@ val LIVE_MODELS = listOf(LiveSettings.DEFAULT_MODEL)
 
 data class ThinkingLevel(val value: String, @StringRes val label: Int)
 
-/** Thinking levels offered in the drop-down, led by the automatic choice. */
+/** Thinking levels offered in the drop-down, from the fast mode to the deepest reasoning. */
 val THINKING_LEVELS = listOf(
-    ThinkingLevel("", R.string.thinking_level_auto),
     ThinkingLevel("MINIMAL", R.string.thinking_level_minimal),
     ThinkingLevel("LOW", R.string.thinking_level_low),
     ThinkingLevel("MEDIUM", R.string.thinking_level_medium),

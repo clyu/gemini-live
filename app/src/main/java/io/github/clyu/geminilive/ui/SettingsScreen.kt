@@ -83,9 +83,12 @@ fun SettingsScreen(onBack: () -> Unit, viewModel: SettingsViewModel = viewModel(
 private fun SettingsForm(initial: LiveSettings, onDone: (LiveSettings) -> Unit) {
     var apiKey by rememberSaveable { mutableStateOf(initial.apiKey) }
     var model by rememberSaveable { mutableStateOf(initial.model) }
-    // Only listed levels can be selected, so any other stored value falls back to automatic.
+    // Only listed levels can be selected, so any other stored value falls back to the default.
     var thinkingLevel by rememberSaveable {
-        mutableStateOf(THINKING_LEVELS.find { it.value.equals(initial.thinkingLevel, ignoreCase = true) }?.value.orEmpty())
+        mutableStateOf(
+            THINKING_LEVELS.find { it.value.equals(initial.thinkingLevel, ignoreCase = true) }?.value
+                ?: LiveSettings.DEFAULT_THINKING_LEVEL,
+        )
     }
     // Only prebuilt voices can be selected, so any other stored name falls back to the default.
     var voice by rememberSaveable {
@@ -175,7 +178,10 @@ private fun SettingsForm(initial: LiveSettings, onDone: (LiveSettings) -> Unit) 
                 level = thinkingLevel,
                 onLevelChange = { thinkingLevel = it },
                 label = stringResource(R.string.settings_thinking_level),
-                supportingText = stringResource(R.string.settings_thinking_level_hint),
+                supportingText = stringResource(
+                    R.string.settings_thinking_level_hint,
+                    stringResource(THINKING_LEVELS.first { it.value == LiveSettings.DEFAULT_THINKING_LEVEL }.label),
+                ),
             )
             VoiceSelectField(
                 voice = voice,

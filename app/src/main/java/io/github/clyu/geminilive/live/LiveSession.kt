@@ -87,12 +87,7 @@ class LiveSession(
         val generationConfig = JSONObject()
             .put("responseModalities", JSONArray().put("AUDIO"))
             .put("speechConfig", JSONObject().put("voiceConfig", voiceConfig))
-        // Extended-thinking models reject a setup without a thinking level, while gemini-3.8-live
-        // rejects one with it, so unless a level was picked it is only sent to the former. Low
-        // keeps spoken replies quick.
-        val thinkingLevel = settings.thinkingLevel.takeIf { it.isNotBlank() }
-            ?: "LOW".takeIf { model.endsWith("-extended-thinking") }
-        thinkingLevel?.let { generationConfig.put("thinkingConfig", JSONObject().put("thinkingLevel", it)) }
+            .put("thinkingConfig", JSONObject().put("thinkingLevel", settings.thinkingLevel))
         val setup = JSONObject()
             .put("model", model)
             .put("generationConfig", generationConfig)

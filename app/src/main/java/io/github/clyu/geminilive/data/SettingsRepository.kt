@@ -38,7 +38,7 @@ class SettingsRepository(context: Context) {
                 apiKey = prefs[API_KEY].orEmpty(),
                 model = prefs[MODEL]?.takeIf { it.isNotBlank() } ?: LiveSettings.DEFAULT_MODEL,
                 voice = prefs[VOICE]?.takeIf { it.isNotBlank() } ?: LiveSettings.DEFAULT_VOICE,
-                thinkingLevel = prefs[THINKING_LEVEL].orEmpty(),
+                thinkingLevel = prefs[THINKING_LEVEL]?.takeIf { it.isNotBlank() } ?: LiveSettings.DEFAULT_THINKING_LEVEL,
                 transcriptionLanguages = prefs[TRANSCRIPTION_LANGUAGES]?.let(::parseLanguageCodes)
                     ?: LiveSettings.DEFAULT_TRANSCRIPTION_LANGUAGES,
                 systemPrompts = storedPrompts?.let(::parseSystemPrompts) ?: listOfNotNull(legacyPrompt),
