@@ -21,7 +21,7 @@ data class LiveSettings(
         get() = systemPrompts.find { it.id == activeSystemPromptId }?.text.orEmpty()
 
     companion object {
-        const val DEFAULT_MODEL = "gemini-3.8-live"
+        const val DEFAULT_MODEL = "gemini-4-live"
         const val DEFAULT_VOICE = "Zephyr"
         val DEFAULT_TRANSCRIPTION_LANGUAGES = listOf("zh-Hant", "en")
     }
@@ -31,12 +31,7 @@ data class LiveSettings(
 data class SystemPrompt(val id: Long, val name: String, val text: String)
 
 /** Live API models offered as suggestions; any other model id can still be typed in. */
-val LIVE_MODELS = listOf(
-    LiveSettings.DEFAULT_MODEL,
-    "gemini-3.8-live-extended-thinking",
-    "gemini-3.1-flash-live-preview",
-    "gemini-2.5-flash-native-audio-preview-12-2025",
-)
+val LIVE_MODELS = listOf(LiveSettings.DEFAULT_MODEL)
 
 data class ThinkingLevel(val value: String, @StringRes val label: Int)
 

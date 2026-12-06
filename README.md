@@ -13,7 +13,7 @@ An Android app for real-time voice conversations with Gemini through the [Gemini
 - Session resumption and context window compression, so the conversation automatically continues when the connection expires (`goAway`) or the network drops
 - Settings screen:
   - API key
-  - Live API model (defaults to `gemini-3.8-live`; any other model ID can be entered)
+  - Live API model (defaults to `gemini-4-live`; any other model ID can be entered)
   - Thinking level (defaults to Automatic, which asks `-extended-thinking` models for the low level and sends none to other models, since `gemini-3.8-live` does not accept one; or pick minimal, low, medium or high)
   - System instructions (save several, each with a name, and pick the one to use, or none)
   - Model voice (defaults to `Zephyr`; pick from 30 prebuilt voices)
